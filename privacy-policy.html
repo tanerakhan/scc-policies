@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Social Command Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #374151;
+            background-color: #f9fafb;
+        }
+        .container {
+            max-width: 48rem;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            margin-bottom: 0.5rem;
+        }
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.25rem;
+        }
+        strong {
+            font-weight: 600;
+            color: #111827;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        a:hover {
+            color: #1e40af;
+        }
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        section {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Privacy Policy</h1>
+
+            <section>
+                <h2>1. Introduction</h2>
+                <p>
+                    Social Command Center is a self-hosted social media management platform. This privacy policy
+                    describes how the application handles your data when you use it.
+                </p>
+            </section>
+
+            <section>
+                <h2>2. Data We Collect</h2>
+                <p>When you use Social Command Center, the following data is stored in your self-hosted database:</p>
+                <ul>
+                    <li><strong>Account Information:</strong> Email address and workspace details</li>
+                    <li><strong>Social Media Connections:</strong> OAuth access tokens (encrypted at rest) for Instagram, Facebook, and other connected platforms</li>
+                    <li><strong>Content Data:</strong> Posts, captions, media files, and scheduling information you create</li>
+                    <li><strong>Media Assets:</strong> Images and videos uploaded to the platform, stored in S3-compatible object storage</li>
+                    <li><strong>Publishing History:</strong> Records of published and scheduled content</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. How We Use Your Data</h2>
+                <p>Your data is used exclusively to:</p>
+                <ul>
+                    <li>Authenticate with social media platforms on your behalf</li>
+                    <li>Schedule and publish content to your connected accounts</li>
+                    <li>Display your content and publishing history within the application</li>
+                    <li>Execute background publishing jobs via worker processes</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>4. Data Storage and Security</h2>
+                <ul>
+                    <li><strong>Database:</strong> All structured data is stored in your self-hosted PostgreSQL database</li>
+                    <li><strong>Media Storage:</strong> Media files are stored in S3-compatible object storage (MinIO or similar)</li>
+                    <li><strong>Token Encryption:</strong> Social media OAuth tokens are encrypted at rest using AES-256-GCM encryption</li>
+                    <li><strong>Access Control:</strong> Workspace isolation ensures users can only access their own data</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>5. Third-Party Services</h2>
+                <p>Social Command Center integrates with the following third-party services using official APIs:</p>
+                <ul>
+                    <li><strong>Meta Platform (Instagram, Facebook):</strong> OAuth authentication and content publishing</li>
+                    <li><strong>Google:</strong> OAuth authentication (optional)</li>
+                </ul>
+                <p>
+                    Data shared with these services is governed by their respective privacy policies. We only share
+                    the minimum data required to authenticate and publish content.
+                </p>
+            </section>
+
+            <section>
+                <h2>6. Data Retention</h2>
+                <p>
+                    Data is retained until you explicitly delete it or delete your workspace. Published content
+                    remains on the respective social media platforms according to their policies.
+                </p>
+            </section>
+
+            <section>
+                <h2>7. Your Rights</h2>
+                <p>As a self-hosted application, you have full control over your data:</p>
+                <ul>
+                    <li>Access all your data directly from your database</li>
+                    <li>Export your data using database tools</li>
+                    <li>Delete your data at any time</li>
+                    <li>Revoke social media connections from within the application</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>8. Data Deletion</h2>
+                <p>
+                    To request deletion of your data from Social Command Center and connected social media platforms,
+                    please visit our <a href="data-deletion.html">Data Deletion</a> page.
+                </p>
+            </section>
+
+            <section>
+                <h2>9. Self-Hosted Nature</h2>
+                <p>
+                    This application is designed to be self-hosted. You are responsible for securing your own
+                    infrastructure, database, and media storage. We do not have access to your data.
+                </p>
+            </section>
+
+            <section>
+                <h2>10. Changes to This Policy</h2>
+                <p>
+                    This privacy policy may be updated as the application evolves. Material changes will be
+                    documented in the application's changelog.
+                </p>
+            </section>
+
+            <section>
+                <h2>11. Contact</h2>
+                <p>
+                    For questions about this privacy policy or data handling, please contact your workspace administrator
+                    or refer to the application's documentation.
+                </p>
+            </section>
+
+            <div class="footer">
+                <p>Last updated: November 28, 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

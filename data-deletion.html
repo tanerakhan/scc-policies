@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Deletion Instructions - Social Command Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #374151;
+            background-color: #f9fafb;
+        }
+        .container {
+            max-width: 48rem;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-bottom: 0.5rem;
+        }
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.25rem;
+        }
+        strong {
+            font-weight: 600;
+            color: #111827;
+        }
+        a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        a:hover {
+            color: #1e40af;
+        }
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        section {
+            margin-bottom: 1.5rem;
+        }
+        .option-box {
+            border-left: 4px solid;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+        }
+        .option-box.blue {
+            background-color: #eff6ff;
+            border-color: #60a5fa;
+        }
+        .option-box.green {
+            background-color: #f0fdf4;
+            border-color: #4ade80;
+        }
+        .option-box.yellow {
+            background-color: #fefce8;
+            border-color: #facc15;
+        }
+        .option-box.red {
+            background-color: #fef2f2;
+            border-color: #f87171;
+        }
+        .option-box h3 {
+            margin-top: 0;
+        }
+        .option-box ol {
+            margin-top: 0.5rem;
+        }
+        .option-box p {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+        code {
+            background-color: #f3f4f6;
+            padding: 0.125rem 0.25rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Data Deletion Instructions</h1>
+
+            <section>
+                <h2>Overview</h2>
+                <p>
+                    Social Command Center is a self-hosted application, which means your data is stored on your own
+                    infrastructure. You have full control over all data stored by the application.
+                </p>
+            </section>
+
+            <section>
+                <h2>What Data Can Be Deleted</h2>
+                <ul>
+                    <li><strong>Social Media Connections:</strong> OAuth tokens and channel configurations</li>
+                    <li><strong>Content Items:</strong> Posts, captions, and scheduling information</li>
+                    <li><strong>Media Assets:</strong> Uploaded images and videos</li>
+                    <li><strong>Publishing History:</strong> Records of published and scheduled content</li>
+                    <li><strong>Workspace Data:</strong> All workspace-related information</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Data Deletion Procedures</h2>
+
+                <div class="option-box blue">
+                    <h3>Option 1: Delete Specific Social Media Connections</h3>
+                    <ol>
+                        <li>Log in to your Social Command Center workspace</li>
+                        <li>Navigate to Settings → Connections</li>
+                        <li>Click "Disconnect" on the social media account you want to remove</li>
+                        <li>Confirm deletion when prompted</li>
+                    </ol>
+                    <p>
+                        This will immediately delete encrypted OAuth tokens and connection data from the database.
+                    </p>
+                </div>
+
+                <div class="option-box green">
+                    <h3>Option 2: Delete Specific Content or Media</h3>
+                    <ol>
+                        <li>Log in to your workspace</li>
+                        <li>Navigate to the content library or media assets section</li>
+                        <li>Select items you want to delete</li>
+                        <li>Click the delete button and confirm</li>
+                    </ol>
+                    <p>
+                        Media files will be permanently removed from S3-compatible storage. Database records will be deleted.
+                    </p>
+                </div>
+
+                <div class="option-box yellow">
+                    <h3>Option 3: Delete Your Entire Workspace</h3>
+                    <ol>
+                        <li>Log in to your workspace</li>
+                        <li>Navigate to Settings → Workspace Settings</li>
+                        <li>Click "Delete Workspace"</li>
+                        <li>Confirm deletion by typing your workspace name</li>
+                    </ol>
+                    <p>
+                        <strong>Warning:</strong> This action is irreversible. All content, media, connections, and workspace data will be permanently deleted.
+                    </p>
+                </div>
+
+                <div class="option-box red">
+                    <h3>Option 4: Complete Database and Storage Deletion</h3>
+                    <p>If you have database or server access, you can manually delete all data:</p>
+                    <ol>
+                        <li>Connect to your PostgreSQL database</li>
+                        <li>Delete workspace records: <code>DELETE FROM "Workspace" WHERE id = 'your-workspace-id';</code></li>
+                        <li>Delete associated media from S3-compatible storage bucket</li>
+                        <li>Optionally drop the entire database if shutting down permanently</li>
+                    </ol>
+                    <p>
+                        <strong>Note:</strong> Cascade deletes will automatically remove related data (channels, content, media, publishing history).
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Data Deletion from Social Media Platforms</h2>
+                <p>
+                    Deleting data from Social Command Center does <strong>not</strong> automatically delete content
+                    that has already been published to social media platforms. To remove published content:
+                </p>
+                <ul>
+                    <li><strong>Instagram:</strong> Log in to Instagram and delete posts manually, or use Instagram's data deletion tools</li>
+                    <li><strong>Facebook:</strong> Log in to Facebook and delete posts manually, or use Facebook's data deletion tools</li>
+                </ul>
+                <p>To revoke Social Command Center's access to your social media accounts:</p>
+                <ul>
+                    <li><strong>Instagram/Facebook:</strong> Visit Meta Settings → Security and Login → Apps and Websites → Remove "Social Command Center"</li>
+                    <li><strong>Google:</strong> Visit Google Account → Security → Third-party apps with account access → Remove "Social Command Center"</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Verification of Deletion</h2>
+                <p>Since this is a self-hosted application, you can verify data deletion by:</p>
+                <ul>
+                    <li>Querying your PostgreSQL database directly to confirm deletion</li>
+                    <li>Checking your S3-compatible storage bucket to verify media files are removed</li>
+                    <li>Attempting to log in - deleted workspaces will show authentication errors</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Data Retention After Deletion</h2>
+                <p>When data is deleted from Social Command Center:</p>
+                <ul>
+                    <li>Database records are immediately removed (subject to your database backup policies)</li>
+                    <li>Media files are immediately removed from object storage (subject to your S3 versioning settings)</li>
+                    <li>Encrypted OAuth tokens are immediately removed and cannot be recovered</li>
+                    <li>No data is retained by the application after deletion</li>
+                </ul>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #6b7280;">
+                    <strong>Note:</strong> If you maintain database backups or S3 versioning, deleted data may persist
+                    in those backups according to your backup retention policies. You are responsible for managing
+                    backup deletion.
+                </p>
+            </section>
+
+            <section>
+                <h2>Support</h2>
+                <p>
+                    For assistance with data deletion, contact your workspace administrator or refer to the application's
+                    documentation. Since this is a self-hosted application, you have full administrative control over
+                    all data deletion operations.
+                </p>
+            </section>
+
+            <div class="footer">
+                <p>Last updated: November 28, 2026</p>
+                <p style="margin-top: 0.5rem;">
+                    <a href="privacy-policy.html">View Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
